@@ -19,6 +19,9 @@
 //   podcast with a Roomba King cameo, stands next to the first one in a little row left of the boombox. It works exactly like the first one. Only
 //   one cassette fits the deck: putting one in (or picking one up) while the other is in the deck sends that one back to
 //   its own spot on the shelf. Each cassette remembers where its tape was.
+// - Third cassette (Nov 29, Unity via ChatGPT, 'Department of Unnecessary Legal Complications'): 'The People v. Roomba King',
+//   the cleaning-closet courtroom comedy. The row left of the boombox is full, so it lies flat on top of the boombox, in
+//   front of the handle. Same rules as the other two: one in the deck at a time, each remembers where its tape was.
 // - Not remembered: every visit the cassettes start on the shelf.
 // Loaded after drawers.js, so its click / trigger handling sees clicks first; it lets them through whenever a hand holds
 // something else (a floppy, the phone, the letter, a cartridge).
@@ -244,6 +247,8 @@ function labelCanvas(L, side) {
   const dd = A ? L.doodleA : L.doodleB;
   if (dd === 'mics') { for (const [mx, col] of [[w - 104, '#3db8ff'], [w - 66, '#ff3d8b']]) { x.fillStyle = col; x.beginPath(); x.ellipse(mx, 46, 9, 12, 0, 0, 6.3); x.fill(); x.stroke(); x.beginPath(); x.moveTo(mx, 58); x.lineTo(mx, 80); x.moveTo(mx - 8, 80); x.lineTo(mx + 8, 80); x.stroke(); }
     x.fillStyle = '#e8b82a'; x.beginPath(); x.moveTo(w - 96, 30); x.lineTo(w - 93, 20); x.lineTo(w - 88, 27); x.lineTo(w - 85, 18); x.lineTo(w - 82, 27); x.lineTo(w - 77, 20); x.lineTo(w - 74, 30); x.closePath(); x.fill(); x.stroke(); }
+  else if (dd === 'gavel') { x.save(); x.translate(w - 84, 52); x.rotate(-0.5); x.fillStyle = '#8a5a2e'; x.fillRect(-4, -2, 8, 40); x.strokeRect(-4, -2, 8, 40);
+    x.fillStyle = '#6b3f1e'; x.fillRect(-20, -16, 40, 16); x.strokeRect(-20, -16, 40, 16); x.restore(); x.fillStyle = '#6b3f1e'; x.fillRect(w - 118, 78, 40, 7); x.strokeRect(w - 118, 78, 40, 7); }
   else if (dd === 'king') { x.beginPath(); x.ellipse(w - 86, 64, 22, 9, 0, 0, 6.3); x.stroke(); x.beginPath(); x.moveTo(w - 100, 52); x.lineTo(w - 96, 38); x.lineTo(w - 88, 48); x.lineTo(w - 80, 36); x.lineTo(w - 74, 50); x.closePath(); x.fillStyle = '#e8b82a'; x.fill(); x.stroke(); }
   else { x.fillStyle = '#232328'; for (let i = 0; i < 4; i++) { x.beginPath(); x.arc(w - 30, 60 + i * 26, 16, 0, 6.3); x.fill(); } }
   x.fillStyle = '#3a3a44'; x.font = 'italic 17px Arial, Helvetica, sans-serif'; x.fillText(A ? L.footA : L.footB, 48, 240);
@@ -266,6 +271,9 @@ const TAPES = [
   { id: 'podcast', name: 'signal and static cassette', src: 'assets/audio/signal_and_static_ep1.mp3', homeX: 1.915, flat: true,
     label: { seed: 22, gradA: ['#29e0c8', '#7a4dff'], gradB: ['#ffd23d', '#ff5c5c'], titleA: 'Signal & Static ep.1', titleB: 'property of the King', szA: 38, szB: 34,
       inkA: '#2a1048', inkB: '#5a1a1a', doodleA: 'mics', doodleB: 'king', footA: 'Charlie & Miles  ·  birthday podcast  ·  22.11', footB: 'side B is reserved. all hail.' } },
+  { id: 'court', name: 'people v roomba king cassette', src: 'assets/audio/people_v_roomba_king.mp3', homeX: BX - 0.1, top: true,
+    label: { seed: 499, gradA: ['#ffd23d', '#e0662e'], gradB: ['#ffd23d', '#ffd23d'], titleA: 'The People v. Roomba King', titleB: 'evidence: side B', szA: 29, szB: 34,
+      inkA: '#2a1048', inkB: '#5a1a1a', doodleA: 'gavel', doodleB: 'king', footA: 'the cleaning closet chronicles  ·  vol I–III  ·  29.11', footB: 'DO NOT REWIND WITH ANTIGRAVITY.' } },
 ];
 for (const T of TAPES) {
   T.cs = new THREE.Group(); T.cs.name = T.name; scene.add(T.cs);
@@ -276,7 +284,8 @@ for (const T of TAPES) {
   T.hit = new THREE.Mesh(new THREE.BoxGeometry(CW + 0.024, CH + 0.024, CT + 0.03), new THREE.MeshBasicMaterial({ visible: false })); T.hit.userData = { kind: 'tape', tape: T }; T.cs.add(T.hit);
   // Nov 23 (Unity: 'I would like one cassette to lay flat'): a flat tape lies label side up, turned a little, like one
   // just set down, a bit nearer the front edge; it flies back to that same flat spot after a swap or eject
-  if (T.flat) { T.HOME_P = new V3(T.homeX, BY + CT / 2 + 0.001, BZ + 0.04); T.HOME_Q = new Q().setFromEuler(new THREE.Euler(-Math.PI / 2, FLAT_YAW, 0, 'YXZ')); }
+  if (T.top) { T.HOME_P = new V3(T.homeX, BY + Y0 + H + CT / 2 + 0.0015, BZ + 0.03); T.HOME_Q = new Q().setFromEuler(new THREE.Euler(-Math.PI / 2, -0.1, 0, 'YXZ')); }
+  else if (T.flat) { T.HOME_P = new V3(T.homeX, BY + CT / 2 + 0.001, BZ + 0.04); T.HOME_Q = new Q().setFromEuler(new THREE.Euler(-Math.PI / 2, FLAT_YAW, 0, 'YXZ')); }
   else {
   T.HOME_P = new V3(T.homeX, BY + CH / 2 * Math.cos(LEAN) + CT / 2 * Math.sin(-LEAN) + 0.001, BZ + 0.02);
   T.HOME_Q = new Q().setFromEuler(new THREE.Euler(LEAN, HOME_YAW, 0, 'YXZ')); }
