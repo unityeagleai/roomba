@@ -1,5 +1,5 @@
 // Three new posters on the wall by the door (the wall behind you when you face the desk), from Unity's Drive folder
-// 'New assets for the 80s room': the Omarchy eagle nest, the three of us (Unity, Charlie, Miles), and Unity & Miles dancing.
+// 'New assets for the 80s room': the Omarchy eagle nest, the crew family photo (Dec 8; replaced the three of us, Unity, Charlie, Miles), and Unity & Miles dancing.
 // Photos, so they use smooth filtering (the arcade posters in room.js are pixel art and use nearest).
 // Free wall there: from the light switch (x -0.72) to the corner (x 2.5), 0.8 m to 2.4 m high; nothing stands in front.
 (function () {
@@ -13,7 +13,7 @@ const list = [];
 // [file, width in metres, centre x, centre y, tilt]; the height follows the image's own aspect ratio
 const POSTERS = [
   ['poster_omarchy_eagle_nest.jpg', 0.70, -0.17, 1.60, 0.012],
-  ['poster_three_of_us.jpg', 1.00, 0.93, 1.64, -0.006],
+  ['poster_crew_family_20261208.jpg', 1.00, 0.93, 1.64, -0.006], // was poster_three_of_us.jpg (kept in assets/img to restore)
   ['poster_unity_miles_dance.jpg', 0.70, 2.03, 1.58, 0.01],
 ];
 for (const [file, w, x, y, tilt] of POSTERS) {
